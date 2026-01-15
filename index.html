@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL APP</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont;
+    background:#eef3f9;
+}
+.container{
+    max-width:420px;
+    margin:auto;
+    padding:16px;
+}
+
+/* HEADER */
+.header{
+    background:#fff;
+    border-radius:22px;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+.icon{
+    width:54px;height:54px;
+    border-radius:14px;
+    background:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+}
+.header h2{margin:0;color:#b91c1c}
+.header p{margin:2px 0 0;color:#64748b;font-size:14px}
+.flags{margin-left:auto;font-size:20px}
+
+/* CARD */
+.card{
+    background:#fff;
+    margin-top:14px;
+    padding:16px;
+    border-radius:16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+.status{font-weight:800;color:#16a34a}
+.muted{color:#64748b}
+
+/* SLIDER */
+.range{width:100%}
+.range:disabled{opacity:.4}
+.percent{text-align:right;font-weight:800}
+
+/* FUNCTION BOX */
+.func{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border:2px solid #dbeafe;
+    border-radius:18px;
+    padding:14px;
+    margin-top:12px;
+}
+.func b{font-size:16px}
+
+/* ACTION BUTTON */
+.action{
+    padding:10px 16px;
+    border-radius:14px;
+    font-weight:800;
+    color:#fff;
+    margin-right:10px;
+    opacity:.4;
+}
+.pink{background:#fca5a5}
+.green{background:#86efac}
+.blue{background:#93c5fd}
+.brown{background:#d6b59c}
+.gray{background:#d1d5db}
+
+/* TOGGLE */
+.toggle{
+    width:48px;height:28px;
+    background:#e5e7eb;
+    border-radius:999px;
+    position:relative;
+}
+.toggle::after{
+    content:"";
+    width:22px;height:22px;
+    background:#fff;
+    border-radius:50%;
+    position:absolute;
+    top:3px;left:3px;
+    transition:.3s;
+}
+.toggle.on{background:#22c55e}
+.toggle.on::after{left:23px}
+.toggle.lock{opacity:.4;pointer-events:none}
+
+/* GAME */
+.big{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    font-weight:800;
+    margin-top:14px;
+}
+.big:disabled{opacity:.4}
+.ff{background:#60a5fa;color:#0f172a}
+.ffmax{background:#facc15;color:#422006}
+
+/* WARNING */
+.warn{
+    margin-top:18px;
+    text-align:center;
+    color:#dc2626;
+    font-weight:800;
+}
+
+/* KEY */
+.keybox{
+    margin-top:20px;
+    background:#020617;
+    border-radius:22px;
+    padding:20px;
+    color:#fff;
+}
+.keybox input{
+    width:100%;
+    height:50px;
+    border:none;
+    border-radius:14px;
+    padding:0 18px;
+    font-size:15px;
+}
+.keybox button{
+    width:100%;
+    margin-top:14px;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    font-weight:900;
+}
+.success{color:#22c55e}
+.error{color:#ef4444}
+
+/* TOAST */
+.toast{
+    position:fixed;
+    bottom:80px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#020617;
+    color:#fff;
+    padding:14px 22px;
+    border-radius:999px;
+    font-weight:800;
+    opacity:0;
+    transition:.3s;
+}
+.toast.show{opacity:1}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+    <div class="icon">🔫</div>
+    <div>
+        <h2>PIXEL APP</h2>
+        <p>Ứng dụng - PIXEL APP</p>
+    </div>
+    <div class="flags">🇻🇳 🇻🇳 🇻🇳</div>
+</div>
+
+<!-- STATUS -->
+<div class="card">
+    Trạng Thái: <span id="status" class="status">Đang hoạt động</span><br><br>
+    <span class="muted">Pixel App được phát hành riêng bởi dinh vien không liên quan ai khác.Cảm ơn anh em đã ủng hộ</span>
+</div>
+
+<!-- SLIDER -->
+<div class="card">
+    <b>Tỉ Lệ Headshot</b><br><br>
+    <input type="range" min="0" max="100" value="0" id="hs" class="range" disabled>
+    <div class="percent"><span id="hsval">0</span>%</div>
+</div>
+
+<!-- FUNCTIONS -->
+<div class="card">
+
+<div class="func"><b>NHẸ TÂM</b>
+<div style="display:flex;align-items:center">
+<div class="action pink">Nhẹ Tâm</div><div class="toggle lock"></div>
+</div></div>
+
+<div class="func"><b>FIX RUNG</b>
+<div style="display:flex;align-items:center">
+<div class="action green">Fix rung</div><div class="toggle lock"></div>
+</div></div>
+
+<div class="func"><b>Aim Silent</b>
+<div style="display:flex;align-items:center">
+<div class="action blue">Aim silent</div><div class="toggle lock"></div>
+</div></div>
+
+<div class="func"><b>TÂM ẢO 🎯</b>
+<div style="display:flex;align-items:center">
+<div class="action brown">Tâm ảo</div><div class="toggle lock"></div>
+</div></div>
+
+<div class="func"><b>ANTIBAND</b>
+<div style="display:flex;align-items:center">
+<div class="action gray">Bảo vệ</div><div class="toggle lock"></div>
+</div></div>
+
+</div>
+
+<button class="big ff" id="ff" disabled>FREE FIRE</button>
+<button class="big ffmax" id="ffmax" disabled>FREE FIRE MAX</button>
+
+<div class="warn">⚠️ VUI LÒNG BẬT CÁC CHỨC NĂNG TRƯỚC KHI VÀO GAME ⚠️</div>
+
+<!-- KEY -->
+<div class="keybox">
+    <b>🔒 Nhập Key để Kích Hoạt</b><br><br>
+    <input type="password" id="key" placeholder="Nhập key">
+    <button onclick="checkKey()">KÍCH HOẠT</button>
+    <div id="keymsg"></div>
+</div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let activated=false;
+hs.oninput=()=>hsval.innerText=hs.value;
+
+document.querySelectorAll(".toggle").forEach(t=>{
+    t.onclick=()=>{
+        if(!activated) return;
+        t.classList.toggle("on");
+    }
+});
+
+function checkKey(){
+    if(key.value==="dinhvienpixel"){
+        activated=true;
+        status.innerText="Đã Mở";
+        hs.disabled=false;
+        document.querySelectorAll(".toggle").forEach(t=>t.classList.remove("lock"));
+        document.querySelectorAll(".action").forEach(a=>a.style.opacity=1);
+        ff.disabled=false;
+        ffmax.disabled=false;
+        keymsg.innerHTML="<div class='success'>✅ Kích hoạt thành công</div>";
+    }else{
+        keymsg.innerHTML="<div class='error'>❌ Key không đúng vui lòng liên hệ zalo 039/866/4626 để mua key</div>";
+    }
+}
+
+ff.onclick=()=>toastMsg("ĐÃ CHỌN FREE FIRE");
+ffmax.onclick=()=>toastMsg("ĐÃ CHỌN FREE FIRE MAX");
+
+function toastMsg(msg){
+    toast.innerText="✅ "+msg;
+    toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"),2000);
+}
+</script>
+
+</body>
+</html>
